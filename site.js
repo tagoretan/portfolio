@@ -2,14 +2,14 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 let en=false,active=0;
 const tr=(cn,us)=>en?us:cn, tx=p=>p[en?1:0], icon=k=>'<svg aria-hidden="true"><use href="#i-'+k+'"/></svg>';
 const asset=key=>key;
-const cupLink='https://tagoretan.github.io/worldcup-website/';
+
 const tdLink='https://www.bilibili.com/video/BV1aJNhzBE6q/';
 const works=[
  {title:['滑雪全靠脸','Faceplant'], art:'snow', category:['3D 单板滑雪 / 个人开发 / 键盘与触屏','3D snowboarding / Solo / Keyboard & touch'],
   pitch:['我很爱滑雪，虽然滑得不怎么样。做完前叉韧带手术，这个雪季上不了山，我就给自己做了一条雪道。','I love snowboarding, even if I’m not very good at it. After ACL surgery kept me off the mountain for a season, I built a slope of my own.'],
   feeling:['我最想还原的是快要摔倒的那一秒。板刃开始打滑，心里一紧，接着竟然把这个弯救回来了。','I wanted that split second when the edge slips, your stomach drops, and somehow you pull out of the turn.'],
   craft:['我把十种摔法做成图鉴，用慢动作回放帮玩家找原因。再把最容易摔的坑拆成一段练习，让按早了、按晚了和没按的人得到不同的提示。','I turned ten wipeouts into collectibles, added slow-motion replays, and isolated the hardest dip in a drill with separate hints for early, late and missed inputs.'],
-  video:'faceplant.mp4',poster:'media/trailer.jpg',hover:'glide.mp4',
+  play:'https://tagoretan.github.io/faceplant/',video:'faceplant.mp4',poster:'media/trailer.jpg',hover:'glide.mp4',
   note:['摔倒之后，为什么还想再滑一趟？','Why take another run after a wipeout?'],
   parts:[['我给自己定了三个目标。新手摔倒会觉得好笑，熟手能在失控前救回来，高手能把一道弯滑得漂亮。所以我把摔倒也做成了进度。第一次被追尾、飞出雪道或撞上学员，都会留下一枚印章。','I wanted beginners to laugh at a fall, regulars to enjoy a last-second save, and experts to chase the perfect carve. So a fall can be progress too. Each new kind of wipeout leaves a stamp.'],'media/stamps.jpg',
   ['第一个坑就能暴露一个问题。按早了和完全没按，看起来都像是同一次摔倒。玩家看得出自己摔了，却不知道下次要改什么。','An early tuck and a missed tuck can look like the same mistake. You could tell you’d fallen, but not what to change.'],'media/carve.jpg',
@@ -18,12 +18,12 @@ const works=[
   pitch:['我一直喜欢《水浒传》。三国题材的游戏随手就能数出一串，水浒却少得多。要是梁山由我来建呢？','I’ve always loved Water Margin. Games explore the Three Kingdoms so often, but what if I could build the outlaws’ stronghold at Liangshan myself?'],
   feeling:['我想让玩家为自己修的一座桥捏把汗。昨天还在为粮车抄了近路而得意，今天就在桥头看见了敌军。','I wanted the pride of finding a shortcut for your carts to turn to dread when enemy banners appear on the same bridge.'],
   craft:['我把山寨试建和试防接在一起。搭桥或设渡后，敌军会重新选路。玩家拿草图的副本打一仗，战后回去改图，正式战役存档不受影响。','I linked the map builder to a defense test. A new crossing changes enemy routes. Test a copy, then revise the draft without changing the campaign save.'],
-  video:'charge.mp4',hover:'charge.mp4',
+  video:'liangshan.mp4',poster:'media/liangshan.jpg',hover:'charge.mp4',
   note:['一座桥，能改变一场仗吗？','Can one bridge change a battle?'],
   parts:[['我想让玩家第一次改地图时，就能看见自己做的决定会怎样影响战斗。在原型的「山寨试建」中，玩家可以在西洲和主岛间搭桥，观察敌军路线，再撤销比较。','I wanted the first edit to a map to have a visible tactical consequence. In the builder, add a bridge from the western bank to the island. Watch the enemy route change, then undo it.'],'media/defend.jpg',
   ['试防直接读取这张草图的副本。可以搭桥、设渡，也可以在二龙山两峰间架索桥。打完发现不对，回去改就好，正式战役的存档会保留。','A defense test uses a copy of your draft. Add a ferry or link two peaks with a rope bridge. Return and revise after a bad fight without touching your campaign save.'],'media/quest.jpg',
   ['在战役里，屋舍、山水与江湖人物都参与选择。限时救人时，是分兵去取证，还是先把人救出来？','In the campaign, terrain meets character choices. With a rescue deadline looming, do you split the party to find evidence, or save the prisoner first?']]},
- {title:['终场哨协议','Final Whistle Protocol'],art:'whistle',category:['足球经营 / 肉鸽构筑 / 个人开发','Football management / Roguelite / Solo'],
+ {title:['终场哨协议','Final Whistle Protocol'],art:'whistle',play:'https://tagoretan.github.io/worldcup-website/',category:['足球经营 / 肉鸽构筑 / 个人开发','Football management / Roguelite / Solo'],
   pitch:['这届世界杯，葡萄牙的表现让我很不甘心。要是能回到开幕前夜，亲手带着我的主队再踢一次呢？','Portugal is my team. After a disappointing World Cup, I wanted to give fans a way back to the night before kickoff and a chance to lift the trophy themselves.'],
   feeling:['我猜很多球迷都和我一样，赛后会反复想「要是当时……」。我想让每个人都能在平行世界里带主队捧杯，还能说清楚，是哪一次换人、哪一张牌改变了结局。','I wanted a parallel World Cup where fans can make up for a real disappointment. The risky deal you sign on the way to the final can matter just as much as lifting the cup.'],
   craft:['我用 React 把一届世界杯做成一局肉鸽。选队、签合同、赛前开黑箱，再用比赛验证构筑。即使出局，解锁的卡牌也能改变下一届的故事。','I built a one-tournament React roguelite. Pick a team, sign a contract, draft powers and see the build play out. Even a loss can add cards to the next run.'],
@@ -49,9 +49,9 @@ const career=[
 // A stamp records a decision, even when the run ends badly.
 const chapters=[
  {pin:['摔倒也有奖励？','A reward for falling?'], task:['挑战这一弯','Save the turn'], stamp:['雪道留痕','Snow tracks'],
-  guide:['3D 网页游戏 · 个人设计与 AI 辅助开发。站内可玩救场挑战，完整离线版可在面试时演示。','Solo 3D browser game, built with AI assistance. Try the challenge here. Full offline demo available in interviews.']},
+  guide:['个人设计与 AI 辅助开发。点「在线试玩」进入原版，手机可触屏操作。电脑建议先选简化版，按 Enter 出发，A / D 换刃，S 减速，H 看操作指南。','Solo browser game built with AI assistance. Play online with touch or keyboard. In simple mode, press Enter to start, A / D to turn, S to slow down and H for help.']},
  {pin:['这座桥帮了谁？','Who gains a shortcut?'],task:['山寨试防','Test defenses'],stamp:['山河落子','Trail builder'],
-  guide:['《梁山泊 · 诸寨聚义》 · 个人设计与 AI 辅助开发。站内可试建路线，完整离线版可在面试时演示。','Solo tactics prototype, built with AI assistance. Test a route here. Full offline demo available in interviews.']},
+  guide:['《梁山泊 · 诸寨聚义》由我个人设计，使用 AI 辅助开发。可先看 60 秒实机预告，再亲手搭桥试防。完整离线版可在面试时演示。','Solo tactics prototype built with AI assistance. Watch the 60-second gameplay trailer and test a route here. Full offline demo available in interviews.']},
  {pin:['黑箱的代价？','The cost of a card?'],task:['热身挑战','Try the draft'],stamp:['回溯合同','Rewind contract'],
   guide:['电脑浏览器体验最佳。进入原版可跳过序章，选择球队，签署回溯合同，再安排热身。解锁进度保存在当前浏览器。','Best on a desktop browser. Skip the prologue, pick a team, sign the rewind contract and warm up. Unlocks stay in that browser.']},
  {pin:['先升级哪一项？','What to upgrade?'],task:['守住城门','Hold the gate'],stamp:['烽火连城','Gatekeeper'],
@@ -99,11 +99,13 @@ function button(k,name,action,style='ghost'){
 function actions(root,i,mode='hero'){
  const w=works[i],c=chapters[i],hero=mode==='hero';
  root.replaceChildren();
- if(i===2)root.append(button('pad',tr('在线试玩','Play online')+icon('out'),cupLink,'hot'));
- if(mode!=='challenge')root.append(button(i===2?'whistle':'pad',tx(c.task),()=>challenge(i),i===2?(hero?'ghost':'ink'):'hot'));
- if(w.video)root.append(button('play',i===0?tr('实机预告','Trailer'):tr('战斗演示','Gameplay'),()=>video(i),hero?'ghost':'ink'));
- if(w.link)root.append(button('play',tr('B 站实机','Bilibili'),w.link,hero?'ghost':'ink'));
- if(mode!=='notes')root.append(button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
+ const secondary=hero?'ghost':'ink';
+ if(w.play)root.append(button('pad',tr('在线试玩','Play online')+icon('out'),w.play,'hot'));
+ if(i===1)root.append(button('play',tr('实机预告','Trailer'),()=>video(i),'hot'));
+ if(mode!=='challenge')root.append(button(w.play?w.art:'pad',tx(c.task),()=>challenge(i),w.play||i===1?secondary:'hot'));
+ if(i===0)root.append(button('play',tr('实机预告','Trailer'),()=>video(i),hero?'plain':'ink'));
+ if(w.link)root.append(button('play',tr('B 站实机','Bilibili'),w.link,secondary));
+ if(mode!=='notes'&&!(hero&&i===0))root.append(button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
 }
 function setQuery(k,v){
  try{const u=new URL(location.href);u.searchParams.set(k,v);history.replaceState(null,'',u.href)}catch{}
@@ -124,7 +126,7 @@ function select(i,update=true){
  $('#page').textContent=number(i);$('#level').textContent='LEVEL '+number(i);
  $('#title').textContent=tx(w.title);$('#kicker').textContent=w.title[1].toUpperCase();
  $('#tags').innerHTML=icon(w.art)+tx(w.category).split(' / ').map(v=>'<span>'+v+'</span>').join('<i></i>');
- $('#pitch').textContent=tx(w.pitch);renderFeature(i);$('#pin span').textContent=tx(chapters[i].pin);
+ $('#pitch').textContent=tx(w.pitch);renderFeature(i);$('#pin span').textContent=tx(chapters[i].pin);$('#pin').title=tr('打开创作手记','Open design notes');
  actions($('#go'),i);
  $$('.tile').forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
  if(update){
@@ -150,7 +152,11 @@ function shelf(){
   card.className='card';b.className='tile';
   b.innerHTML='<img alt="" src="'+asset('media/'+w.art+'.webp')+'"><span class="badge"></span><strong>'+tx(w.title)+'</strong>';
   b.onclick=()=>select(i);card.append(b);
-  if(i===2)card.append(button('out',tr('在线试玩','Play'),cupLink,'shortcut'));
+  if(w.play){
+   const play=button('out',tr('<span>在线</span>试玩','Play'),w.play,'shortcut');
+   play.ariaLabel=tr('在线试玩','Play')+' · '+tx(w.title);
+   card.append(play);
+  }
   if(w.hover&&matchMedia('(hover:hover)').matches&&!navigator.connection?.saveData){
    let v,wait;
    b.onmouseenter=()=>{if(!motion.matches)wait=setTimeout(()=>{
@@ -177,11 +183,12 @@ viewer.onclose=dismiss;$('#close').onclick=()=>viewer.close();
 viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
 function video(i){
  const w=works[i];
- display('video',tx(w.title)+'  /  '+tr('实机演示','Gameplay'),'<video playsinline controls></video><div class="actions"></div>');
+ display('video',(i===1?tr('梁山泊 · 诸寨聚义','Liangshan'):tx(w.title))+'  /  '+tr('实机预告','Gameplay trailer'),'<video playsinline controls></video><div class="actions"></div>');
  const v=stage.querySelector('video');if(w.poster)v.poster=asset(w.poster);
  v.src=asset('media/'+w.video);v.play().catch(()=>{});
  const row=stage.querySelector('.actions');
- row.append(button('pad',tx(chapters[i].task),()=>challenge(i),'hot'),button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
+ if(w.play)row.append(button('pad',tr('在线试玩','Play online')+icon('out'),w.play,'hot'));
+ row.append(button(w.play?w.art:'pad',tx(chapters[i].task),()=>challenge(i),w.play?'ink':'hot'),button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
 }
 function renderFeature(i){
  const w=works[i];
@@ -193,7 +200,8 @@ function renderFeature(i){
    ['单板滑行','Carving'],['山寨试防','Defense test'],['回溯合同 · 序章插画','Prologue art'],['多人塔防','Co-op defense']
  ][i]);
  $('#detail .actions').replaceChildren(button('book',tr('完整手记','Read the story'),()=>notes(i),'ink'));
- if(i===2)$('#detail .actions').append(button('out',tr('在线试玩','Play online'),cupLink,'hot'));
+ if(w.play)$('#detail .actions').append(button('out',tr('在线试玩','Play online'),w.play,'hot'));
+ if(i===1)$('#detail .actions').append(button('play',tr('实机预告 · 60 秒','Trailer · 60s'),()=>video(i),'hot'));
 }
 function notes(i){
  const w=works[i];

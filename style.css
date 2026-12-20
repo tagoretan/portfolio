@@ -410,3 +410,24 @@ dialog.video{width:min(1100px,94vw)}
  .en #hero #go .plain{padding:0}
  .en #hero #go .hot span svg,.en #hero #go .ghost svg{display:none}
 }
+
+.card{container-type:inline-size}
+.card .shortcut{top:auto;bottom:9%}
+.shortcut>span{gap:0}
+.en .card:nth-child(3) .shortcut{bottom:auto;top:9%}
+@container (max-width:210px){
+ .shortcut>span>span{display:none}
+ .card .shortcut{padding-inline:6px;min-height:24px;bottom:8%}
+}
+@container (max-width:155px){
+ .card .shortcut{top:9%;bottom:auto}
+ .card .tile strong{font-size:.88rem}
+}
+@media(max-width:740px){
+ #hero[data-game=snow] #go{gap:8px}
+ #hero[data-game=snow] #go .btn{font-size:clamp(.8rem,3.8vw,.94rem);padding:0 .72em}
+ #hero[data-game=snow] #go .plain{padding:0}
+}
+@media(max-width:370px){
+ #hero[data-game=snow] #go .hot span svg{display:none}
+}
