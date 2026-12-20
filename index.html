@@ -12,18 +12,19 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="谭宁远 · TAGORE | 游戏策划作品集">
-<meta name="description" content="滑雪救场、山寨试防、世界杯黑箱与塔防构筑。挑战四个玩法，翻开谭宁远的创作手记，在线试玩《滑雪全靠脸》和《终场哨协议》。">
+<meta name="description" content="转动滑雪角色，搭桥推演梁山攻防，阅读谭宁远的游戏创作手记，在线试玩《滑雪全靠脸》和《终场哨协议》。">
 <meta property="og:description" content="四款游戏，四次选择。亲手试一条规则，再看看它是怎么设计出来的。">
 <meta property="og:image" content="https://tagoretan.github.io/portfolio/media/snow.webp">
 <meta property="og:image:alt" content="《滑雪全靠脸》游戏封面">
 <meta name="twitter:card" content="summary_large_image">
 <title>谭宁远 · TAGORE | 游戏策划作品集</title>
-<link rel="icon" href="mark.svg?v=3">
+<link rel="icon" href="mark.svg?v=4">
 <link rel="preload" as="image" href="media/snow.webp">
 <link rel="preload" as="font" type="font/woff2" href="media/head.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="site.js?v=3" defer></script>
-<script src="lab.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="site.js?v=4" defer></script>
+<script src="lab.js?v=4" defer></script>
+<script src="scene.js?v=4" defer></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,8 +41,6 @@
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m4-12 6 6m0-6-6 6"/></symbol>
-<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22 7 3m-.2 2C13 0 14 9 22 4l-1.5 10c-6 5-10-4-15.5 0" fill="currentColor"/></symbol>
-<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M4 21h16M9 12c1-4-1.5-4.5-1.5-7a4.5 4 0 0 1 9 0c0 2.5-2.5 3-1.5 7h3q3 0 3 5v.5H3V17q0-5 3-5Z"/></symbol>
 <symbol id="i-snow" viewBox="0 0 24 24"><path d="M1 20 10 4l5 9 3-5 5 12Zm5-9 4 2 3-2M17 3h4m-2-2v4"/></symbol>
 <symbol id="i-fort" viewBox="0 0 24 24"><path d="M2 19h20M3 16h18M5 16V9m14 0v7M2 9h20q-7-1-10-6-3 5-10 6ZM10 16v-4h4v4m-2-13V1"/></symbol>
 <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 5H9l-2-5Zm0 0V2m5 9 5-2M7 11 2 9m7 7-3 4m9-4 3 4"/></symbol>
@@ -49,13 +48,16 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
 <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><path d="M7 8C-3 11 2 18 12 18S27 11 17 8M8 14l4 4-4 4M12 2v8"/></symbol>
 </svg>
 <header id="top">
  <div class="wrap bar">
-  <a class="logo" href="#games"><img src="mark.svg?v=3" alt=""><b>TAGORE</b><span data-en="Ningyuan Tan">谭宁远<em> · 游戏策划</em></span></a>
+  <a class="logo" href="#games"><img src="mark.svg?v=4" alt=""><b>TAGORE</b><span data-en="Ningyuan Tan">谭宁远<em> · 游戏策划</em></span></a>
   <nav id="nav">
    <a href="#games" class="on" data-en="Games">游戏作品</a>
-   <button id="journal" data-en="Design notes">创作手记</button>
+   <a href="#lab" data-en="Mechanics">玩法拆解</a>
+   <a href="#detail" data-en="Notes">创作手记</a>
    <a href="#about" data-en="Profile">关于我</a>
   </nav>
   <div class="tools">
@@ -74,29 +76,44 @@
   <div class="wrap heroInner">
    <div id="spot">
     <div class="copy" aria-live="polite">
-     <div class="kicker"><b id="level">LEVEL 01</b><i></i><span id="kicker">FACEPLANT</span></div>
+     <div class="kicker"><b id="level">PROJECT 01</b><i></i><span id="kicker">FACEPLANT</span></div>
      <h1 id="title">滑雪全靠脸</h1>
      <div id="tags"></div>
      <p id="pitch">我很爱滑雪，虽然滑得不怎么样。做完前叉韧带手术，这个雪季上不了山，我就给自己做了一条雪道。</p>
     </div>
     <div class="actions" id="go"></div>
    </div>
-   <button id="pin" aria-haspopup="dialog"><span></span><svg class="trail" viewBox="0 0 116 59"><path d="M2 50Q20 20 50 34C88 58 80 7 60 22S69 69 112 6"/><path d="m99 9 14-5-1 14"/></svg><i><svg><use href="#i-plus"/></svg></i></button>
-   <div class="pager">
-    <button id="prev" aria-label="上一关 / Previous"><svg><use href="#i-prev"/></svg></button>
-    <span><b id="page">01</b> / 04</span>
-    <button id="next" aria-label="下一关 / Next"><svg><use href="#i-next"/></svg></button>
+   <button id="preview" aria-controls="cinema"></button>
+  </div>
+  <div id="cinema" hidden>
+   <div class="wrap screening">
+    <div class="movie"><video controls playsinline preload="none"></video></div>
+    <div class="chapters">
+     <div class="movieTitle"><b></b><button id="back"><svg><use href="#i-x"/></svg><span data-en="Back">返回封面</span></button></div>
+     <div id="scenes"></div>
+     <p id="caption"></p>
+     <a href="#lab" id="tryScene"></a>
+    </div>
    </div>
   </div>
  </div>
  <div class="wrap selector">
   <div class="sectionTitle">
-   <h2><svg><use href="#i-flag"/></svg><span data-en="Level select">选择关卡</span></h2>
-   <small>LEVEL SELECT</small><i></i>
-   <button id="passport"><svg><use href="#i-stamp"/></svg><span data-en="My stamps">我的印章</span><b id="total">0 / 4</b><svg><use href="#i-next"/></svg></button>
+   <h2 data-en="Selected games">游戏作品</h2><small>SELECTED WORKS</small><i></i>
+   <div class="pager">
+    <button id="prev" aria-label="上一个作品 / Previous"><svg><use href="#i-prev"/></svg></button>
+    <span><b id="page">01</b> / 04</span>
+    <button id="next" aria-label="下一个作品 / Next"><svg><use href="#i-next"/></svg></button>
+   </div>
   </div>
   <div id="shelf" role="group" aria-label="选择作品 / Select a game"></div>
  </div>
+</section>
+<section id="lab" class="wrap" aria-labelledby="labTitle">
+ <div class="sectionTitle"><h2 id="labTitle" data-en="Mechanics">玩法拆解</h2><small>GAME MECHANICS</small><i></i>
+  <div id="switcher" role="group" aria-label="切换拆解 / Select game"></div>
+ </div>
+ <div id="experiment"></div>
 </section>
 <section id="detail" class="wrap">
  <div class="sectionTitle"><h2><svg><use href="#i-book"/></svg><span data-en="Design notes">创作手记</span></h2><small>DESIGN NOTES</small><i></i></div>
@@ -108,6 +125,7 @@
   </article>
   <figure><img loading="lazy" alt=""><figcaption></figcaption></figure>
  </div>
+ <div id="essay" hidden></div>
 </section>
 <section id="about" class="wrap">
  <div class="sectionTitle"><h2><svg><use href="#i-book"/></svg><span data-en="Designer profile">策划档案</span></h2><small>DESIGNER PROFILE</small><i></i></div>
@@ -124,10 +142,6 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#games"><img src="mark.svg?v=3" alt=""><b>TAGORE</b></a><span data-en="Some covers use AI art. Video is from gameplay. Challenges are short adaptations.">部分封面由 AI 绘制，视频为实机录制。站内挑战是为作品集制作的玩法缩影。</span><a href="#games" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
-<dialog id="viewer" aria-labelledby="modalTitle">
- <div class="viewerbar"><strong id="modalTitle"></strong><button id="close" aria-label="关闭 / Close"><svg><use href="#i-x"/></svg></button></div>
- <div id="stage"></div>
-</dialog>
+<footer><div class="wrap"><a class="logo" href="#games"><img src="mark.svg?v=4" alt=""><b>TAGORE</b></a><span data-en="Some covers use AI art. Video is from gameplay. Interactive examples use simplified rules.">部分封面由 AI 绘制，视频为实机录制。玩法拆解使用简化规则。</span><a href="#games" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
 <noscript>请在浏览器中启用 JavaScript 浏览互动作品。<a href="https://tagoretan.github.io/faceplant/">直接试玩《滑雪全靠脸》</a><a href="https://tagoretan.github.io/worldcup-website/">直接试玩《终场哨协议》</a></noscript>
 </body></html>

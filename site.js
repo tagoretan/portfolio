@@ -46,29 +46,16 @@ const career=[
  ['狂热网络 · Whispers','Whispers','2021.03','2022.10','负责七个互动故事的设计和上线推进，主导 UGC 剧情编辑器前期策划。','Designed and shipped seven interactive stories and led early planning for a UGC narrative editor.']
 ];
 
-// A stamp records a decision, even when the run ends badly.
-const chapters=[
- {pin:['摔倒也有奖励？','A reward for falling?'], task:['挑战这一弯','Save the turn'], stamp:['雪道留痕','Snow tracks'],
-  guide:['个人设计与 AI 辅助开发。点「在线试玩」进入原版，手机可触屏操作。电脑建议先选简化版，按 Enter 出发，A / D 换刃，S 减速，H 看操作指南。','Solo browser game built with AI assistance. Play online with touch or keyboard. In simple mode, press Enter to start, A / D to turn, S to slow down and H for help.']},
- {pin:['这座桥帮了谁？','Who gains a shortcut?'],task:['山寨试防','Test defenses'],stamp:['山河落子','Trail builder'],
-  guide:['《梁山泊 · 诸寨聚义》由我个人设计，使用 AI 辅助开发。可先看 60 秒实机预告，再亲手搭桥试防。完整离线版可在面试时演示。','Solo tactics prototype built with AI assistance. Watch the 60-second gameplay trailer and test a route here. Full offline demo available in interviews.']},
- {pin:['黑箱的代价？','The cost of a card?'],task:['热身挑战','Try the draft'],stamp:['回溯合同','Rewind contract'],
-  guide:['电脑浏览器体验最佳。进入原版可跳过序章，选择球队，签署回溯合同，再安排热身。解锁进度保存在当前浏览器。','Best on a desktop browser. Skip the prologue, pick a team, sign the rewind contract and warm up. Unlocks stay in that browser.']},
- {pin:['先升级哪一项？','What to upgrade?'],task:['守住城门','Hold the gate'],stamp:['烽火连城','Gatekeeper'],
-  guide:['个人使用 Y3 编辑器独立制作，2025 年 5 月上架测试。可在本站试配升级，或到 B 站看 35 秒实机。','Solo Y3 project, released in beta in May 2025. Try a build here or watch 35 seconds of gameplay on Bilibili.']}
+const guides=[
+ ['个人设计与 AI 辅助开发。点「在线试玩」进入原版，手机可触屏操作。电脑建议先选简化版，按 Enter 出发，A / D 换刃，S 减速，H 看操作指南。','Solo browser game built with AI assistance. Play online with touch or keyboard. In simple mode, press Enter to start, A / D to turn, S to slow down and H for help.'],
+ ['《梁山泊 · 诸寨聚义》由我个人设计，使用 AI 辅助开发。可先看 60 秒实机预告，再亲手搭桥试防。完整离线版可在面试时演示。','Solo tactics prototype built with AI assistance. Watch the 60-second gameplay trailer and test a route here. Full offline demo available in interviews.'],
+ ['电脑浏览器体验最佳。进入原版可跳过序章，选择球队，签署回溯合同，再安排热身。解锁进度保存在当前浏览器。','Best on a desktop browser. Skip the prologue, pick a team, sign the rewind contract and warm up. Unlocks stay in that browser.'],
+ ['个人使用 Y3 编辑器独立制作，2025 年 5 月上架测试。可在本站试配升级，或到 B 站看 35 秒实机。','Solo Y3 project, released in beta in May 2025. Try a build here or watch 35 seconds of gameplay on Bilibili.']
 ];
-const viewer=$('#viewer'),stage=$('#stage'),q=new URL(location.href).searchParams;
+const q=new URL(location.href).searchParams;
 const number=i=>String(i+1).padStart(2,'0');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const saveKey='tagore:passport:1';
-let records={},sound=false,ctx,cleanUp,origin,canSave=true;
-try{
- const raw=JSON.parse(localStorage.getItem(saveKey)||'{}');
- for(const w of works){
-  const row=raw?.[w.art];
-  if(Array.isArray(row)&&row.length===2&&row.every(s=>typeof s==='string'))records[w.art]=row;
- }
-}catch{canSave=false}
+let sound=false,ctx;
 function tone(...notes){
  if(!sound||!ctx)return;
  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
@@ -96,145 +83,196 @@ function button(k,name,action,style='ghost'){
  else b.onclick=action;
  return b;
 }
-function actions(root,i,mode='hero'){
- const w=works[i],c=chapters[i],hero=mode==='hero';
- root.replaceChildren();
- const secondary=hero?'ghost':'ink';
- if(w.play)root.append(button('pad',tr('在线试玩','Play online')+icon('out'),w.play,'hot'));
- if(i===1)root.append(button('play',tr('实机预告','Trailer'),()=>video(i),'hot'));
- if(mode!=='challenge')root.append(button(w.play?w.art:'pad',tx(c.task),()=>challenge(i),w.play||i===1?secondary:'hot'));
- if(i===0)root.append(button('play',tr('实机预告','Trailer'),()=>video(i),hero?'plain':'ink'));
- if(w.link)root.append(button('play',tr('B 站实机','Bilibili'),w.link,secondary));
- if(mode!=='notes'&&!(hero&&i===0))root.append(button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
-}
 function setQuery(k,v){
  try{const u=new URL(location.href);u.searchParams.set(k,v);history.replaceState(null,'',u.href)}catch{}
 }
-function select(i,update=true){
- const w=works[i],art=$('#art');active=i;
- $('#hero').dataset.game=w.art;
+const reels=[
+ [
+  [0,['摔倒也能收集','Collecting falls'],['我把摔法做成图鉴。第一次摔得越离谱，越想看看自己拿了哪一枚章。','Each new wipeout fills a collection. The worse the fall, the more I want to see the stamp.']],
+  [4,['板刃与重心','On edge'],['看入弯时肩膀和雪板的夹角。我想让玩家从姿势上读出，自己离失控还有多远。','Watch the shoulders against the board. Your posture tells you when the edge is about to give way.']],
+  [13,['穿过人群','A busy slope'],['到了室内雪场，前面的学员也会动。刚才还能压过去的一道弯，现在得提前减速。','On the indoor slope the learners move too. The same turn now needs an earlier brake.']],
+  [25,['慢放找原因','Replay the fall'],['把板刃脱离雪面的一刻放慢，玩家就能分清是板先滑走，还是人先失去平衡。','Slow the instant of release down and you can tell what went first, the board or your balance.']]
+ ],
+ [
+  [0,['从一座山寨开始','Shape the land'],['我想让玩家先选自己的好汉，再亲手决定梁山长什么样。','I wanted players to choose a hero and decide what their own Liangshan should look like.']],
+  [14,['江湖里的取舍','Campaign choices'],['我把故事放进战役。救人时要不要分兵，不光看兵力，还得看剩下多少时间。','The story lives in the campaign. Splitting a rescue party depends as much on time as on troop strength.']],
+  [24,['搭桥改变路线','Build a crossing'],['留意水面上的通路。一座桥能缩短粮车的路，敌军也能走。','Watch the river crossings. A shorter journey for the carts also opens a path for the enemy.']],
+  [42,['把草图带进战斗','Test in battle'],['试防会复制当前草图。我希望玩家看见敌人从哪儿打进来，就能回去改那一处。','A test uses a copy of the draft, so players can watch the breach and revise that very spot.']]
+ ]
+];
+const hero=$('#hero'),cinema=$('#cinema'),movie=$('.movie video'),preview=$('#preview');
+const pad=n=>String(n).padStart(2,'0');
+const clockLabel=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60));
+const ease='cubic-bezier(.17,.8,.26,1)';
+function entrance(el,delay=0,y=18){
+ if(!motion.matches)el.animate([{opacity:0,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}],{duration:520,delay,easing:ease,fill:'backwards'});
+}
+function glide(el,from,to,back=false){
+ if(motion.matches||!from.width||!to.width)return;
+ const transform=`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`;
+ const frames=[{transform,borderRadius:'18px',opacity:.45},{transform:'none',borderRadius:'12px',opacity:1}];
+ el.animate(back?frames.reverse():frames,{duration:back?300:600,easing:ease});
+}
+let coverVisible=true;
+function clipState(){
+ const v=$('#preview video');
+ if(v){
+  if(coverVisible&&cinema.hidden&&!motion.matches&&!document.hidden)v.play().catch(()=>{});
+  else v.pause();
+ }
+ if(!coverVisible||document.hidden)movie.pause();
+}
+new IntersectionObserver(([e])=>{coverVisible=e.isIntersecting;clipState()},{threshold:.16}).observe(hero);
+document.addEventListener('visibilitychange',clipState);
+motion.addEventListener('change',clipState);
+function showPreview(w){
+ preview.hidden=!w.video;
+ preview.replaceChildren();
+ if(!w.video)return;
+ const v=document.createElement('video');
+ v.muted=true;v.loop=true;v.playsInline=true;v.poster=asset(w.poster);v.setAttribute('aria-hidden','true');
+ if(!navigator.connection?.saveData&&!motion.matches)v.src=asset('media/'+w.hover);
+ preview.append(v);
+ preview.insertAdjacentHTML('beforeend',`<i>${icon('play')}</i><span>${tr('实机预告','Trailer')}<time>${active?'01:00':'00:38'}</time></span>`);
+ preview.ariaLabel=tr('播放实机预告','Watch trailer')+' · '+tx(w.title);
+ clipState();
+}
+let playingChapter=-1;
+function syncChapter(){
+ if(cinema.hidden)return;
+ const list=reels[active],t=movie.currentTime;
+ let i=0;
+ while(i+1<list.length&&list[i+1][0]<=t)i++;
+ if(playingChapter!==i){
+  playingChapter=i;
+  $$('#scenes button').forEach((b,j)=>b.setAttribute('aria-current',i===j));
+  $('#caption').textContent=tx(list[i][2]);entrance($('#caption'),0,7);
+ }
+ const [start,end]=[list[i][0],list[i+1]?.[0]||movie.duration||60];
+ $('#scenes button[aria-current=true]').style.setProperty('--played',Math.min(100,100*(t-start)/(end-start))+'%');
+}
+movie.ontimeupdate=syncChapter;
+function watch(){
+ const w=works[active];if(!w.video||!cinema.hidden)return;
+ if(scrollY>1)window.scrollTo({top:0,behavior:'instant'});
+ const start=preview.getBoundingClientRect();
+ cinema.hidden=false;$('.heroInner').inert=true;hero.classList.add('watching');
+ $('.movieTitle b').textContent=tx(w.title);
+ $('#tryScene').innerHTML=icon('cube')+(active?tr('亲手搭桥试试','Build the crossing'):tr('对比三种滑雪动作','Compare three moves'))+icon('go');
+ movie.ariaLabel=tx(w.title)+' · '+tr('实机预告','Gameplay trailer');
+ movie.poster=asset(w.poster);movie.src=asset('media/'+w.video);
+ $('#scenes').replaceChildren(...reels[active].map(([t,title],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<time>${clockLabel(t)}</time><strong>${tx(title)}</strong>${icon('play')}`;
+  b.onclick=()=>{movie.currentTime=t;syncChapter();movie.play().catch(()=>{})};
+  entrance(b,130+i*54);return b;
+ }));
+ syncChapter();clipState();
+ movie.play().catch(()=>{});
+ glide($('.movie'),start,$('.movie').getBoundingClientRect());$('#back').focus({preventScroll:true});
+}
+function closeMovie(animate=false){
+ if(cinema.hidden)return;
+ movie.pause();playingChapter=-1;
+ $('.heroInner').inert=false;
+ const end=$('.movie').getBoundingClientRect();
+ hero.classList.remove('watching');cinema.hidden=true;
+ movie.removeAttribute('src');movie.load();
+ if(animate){
+  glide(preview,end,preview.getBoundingClientRect());
+  entrance($('#spot'));preview.focus({preventScroll:true});
+ }
+ clipState();
+}
+$('#back').onclick=()=>closeMovie(true);preview.onclick=watch;
+$('#tryScene').onclick=()=>closeMovie();
+function mainAction(w){
+ if(w.play)return button('pad',tr('在线试玩','Play online')+icon('out'),w.play,'hot');
+ if(w.link)return button('play',tr('B 站实机','Gameplay')+icon('out'),w.link,'hot');
+ return button('play',tr('观看预告','Watch trailer'),watch,'hot');
+}
+function notes(w,i){
+ $('#storyTitle').textContent=tx(w.note);
+ $('#intent').textContent=tx(w.feeling);$('#craft').textContent=tx(w.craft);
+ $('#detail img').src=asset(['media/carve.jpg','media/defend.jpg','media/contract.webp','media/td.jpg'][i]);
+ $('#detail img').alt=tx(w.title);
+ $('figcaption').textContent=tx(w.title)+'  /  '+tx([['单板滑行','Carving'],['山寨试防','Defense test'],['回溯合同 · 序章插画','Prologue art'],['多人塔防','Co-op defense']][i]);
+ const essay=$('#essay');essay.hidden=true;essay.replaceChildren();
+ const more=button('book',tr('展开手记','Read notes'),()=>{
+  if(!essay.hasChildNodes()){
+   essay.innerHTML='<aside>'+tx(guides[i])+'</aside>'+w.parts.map(p=>typeof p==='string'?'<img loading="lazy" src="'+asset(p)+'" alt="'+tx(w.title)+'">':'<p>'+tx(p)+'</p>').join('');
+  }
+  essay.hidden=!essay.hidden;
+  more.setAttribute('aria-expanded',!essay.hidden);
+  more.lastElementChild.textContent=essay.hidden?tr('展开手记','Read notes'):tr('收起手记','Collapse');
+  if(!essay.hidden){entrance(essay);essay.scrollIntoView({block:'start'})}
+ },'ink');
+ more.setAttribute('aria-expanded',false);more.setAttribute('aria-controls','essay');
+ $('#detail .actions').replaceChildren(more,mainAction(w));
+}
+function select(i,source='init'){
+ const w=works[i],art=$('#art'),dir=i>active?1:-1;
+ closeMovie();active=i;
  const src=asset('media/'+w.art+'.webp');
  if(art.lastElementChild.getAttribute('src')!==src){
   const img=new Image();img.alt='';
   img.onload=()=>{
    if(active!==i||art.lastElementChild.getAttribute('src')===src)return;
    art.append(img);
-   if(update&&!motion.matches)img.animate([{opacity:0},{opacity:1}],{duration:440});
-   setTimeout(()=>{if(img.isConnected)while(img.previousElementSibling)img.previousElementSibling.remove()},460);
+   const clear=()=>{while(img.previousElementSibling)img.previousElementSibling.remove()};
+   if(motion.matches)clear();
+   else img.animate([{clipPath:'inset(0 '+(dir>0?'0 0 100%':'100% 0 0')+')',transform:'scale(1.13)'},{clipPath:'inset(0 0 0 0)',transform:'scale(1)'}],{duration:760,easing:ease}).onfinish=clear;
   };img.src=src;
  }
- $('#page').textContent=number(i);$('#level').textContent='LEVEL '+number(i);
+ hero.dataset.game=w.art;
+ document.body.dataset.game=w.art;
+ $('#page').textContent=number(i);$('#level').textContent='PROJECT '+number(i);
  $('#title').textContent=tx(w.title);$('#kicker').textContent=w.title[1].toUpperCase();
  $('#tags').innerHTML=icon(w.art)+tx(w.category).split(' / ').map(v=>'<span>'+v+'</span>').join('<i></i>');
- $('#pitch').textContent=tx(w.pitch);renderFeature(i);$('#pin span').textContent=tx(chapters[i].pin);$('#pin').title=tr('打开创作手记','Open design notes');
- actions($('#go'),i);
- $$('.tile').forEach((t,k)=>t.setAttribute('aria-pressed',k===i));
- if(update){
+ $('#pitch').textContent=tx(w.pitch);
+ const dive=document.createElement('a');dive.href='#lab';dive.className='btn ghost';
+ dive.innerHTML=icon(i<2?'cube':w.art)+tx([['拆解滑雪动作','Explore poses'],['推演攻防','Test a bridge'],['赛前选牌','Draft cards'],['调整难度','Tune a wave']][i]);
+ $('#go').replaceChildren(mainAction(w),dive);
+ showPreview(w);notes(w,i);
+ ['.tile','#switcher button'].forEach(s=>$$(s).forEach((t,k)=>t.setAttribute('aria-pressed',k===i)));
+ experiment(i);
+ if(source!=='init'){
   tone(392,523);setQuery('game',w.art);
-  if(!motion.matches)$('.copy').animate([{opacity:.3,transform:'translateX(-16px)'},{opacity:1,transform:'none'}],{duration:320});
-  if(scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+  if(source==='shelf'){
+   if(scrollY>1)window.scrollTo({top:0,behavior:'instant'});
+   if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);
+  }
+  entrance($('#experiment'));
  }
-}
-function turn(delta){select((active+delta+works.length)%works.length)}
-$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);
-$('#pin').onclick=()=>notes(active);
-function progress(){
- $('#total').textContent=Object.keys(records).length+' / 4';
- $$('.card').forEach((b,i)=>{
-  const done=!!records[works[i].art];b.classList.toggle('done',done);
-  b.querySelector('.badge').innerHTML=done?icon('check')+number(i):number(i);
- });
+ $$('.copy>*,#go,#preview').forEach((e,n)=>entrance(e,36*n,24));
 }
 function shelf(){
- const root=$('#shelf');root.replaceChildren();
+ $('#shelf').replaceChildren();$('#switcher').replaceChildren();
  works.forEach((w,i)=>{
   const card=document.createElement('div'),b=document.createElement('button');
   card.className='card';b.className='tile';
-  b.innerHTML='<img alt="" src="'+asset('media/'+w.art+'.webp')+'"><span class="badge"></span><strong>'+tx(w.title)+'</strong>';
-  b.onclick=()=>select(i);card.append(b);
+  b.innerHTML=`<img alt="" src="${asset('media/'+w.art+'.webp')}"><span class="badge">${number(i)}</span><strong>${tx(w.title)}</strong>`;
+  b.onclick=()=>select(i,'shelf');
+  b.onpointermove=e=>{
+   if(motion.matches||e.pointerType!=='mouse')return;
+   const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   b.style.transform=`perspective(820px) translateY(-5px) rotateX(${(y-.5)*-12}deg) rotateY(${(x-.5)*13}deg)`;
+   b.style.setProperty('--shine',x*100+'% '+y*100+'%');
+  };
+  b.onpointerleave=()=>b.style.transform='';
+  card.append(b);
   if(w.play){
-   const play=button('out',tr('<span>在线</span>试玩','Play'),w.play,'shortcut');
-   play.ariaLabel=tr('在线试玩','Play')+' · '+tx(w.title);
-   card.append(play);
+   const play=button('out',tr('试玩','Play'),w.play,'shortcut');
+   play.classList.remove('btn');
+   play.ariaLabel=tr('在线试玩','Play')+' · '+tx(w.title);card.append(play);
   }
-  if(w.hover&&matchMedia('(hover:hover)').matches&&!navigator.connection?.saveData){
-   let v,wait;
-   b.onmouseenter=()=>{if(!motion.matches)wait=setTimeout(()=>{
-    if(!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.src=asset('media/'+w.hover);b.append(v)}
-    v.play().then(()=>{if(!v.paused)v.classList.add('ready')}).catch(()=>{});
-   },430)};
-   b.onmouseleave=()=>{clearTimeout(wait);if(v){v.pause();v.classList.remove('ready')}};
-  }
-  root.append(card);
- });progress();
-}
-function display(mode,title,html){
- cleanUp?.();cleanUp=null;
- if(!viewer.open)origin=document.activeElement;
- viewer.className=mode;$('#modalTitle').textContent=title;stage.innerHTML=html;
- if(!viewer.open)viewer.showModal();
- $('#close').focus({preventScroll:true});stage.scrollTop=0;
-}
-function dismiss(){
- if(viewer.open)return;
- cleanUp?.();cleanUp=null;stage.replaceChildren();if(origin?.isConnected)origin.focus({preventScroll:true});else $$('.tile')[active].focus({preventScroll:true});
-}
-viewer.onclose=dismiss;$('#close').onclick=()=>viewer.close();
-viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
-function video(i){
- const w=works[i];
- display('video',(i===1?tr('梁山泊 · 诸寨聚义','Liangshan'):tx(w.title))+'  /  '+tr('实机预告','Gameplay trailer'),'<video playsinline controls></video><div class="actions"></div>');
- const v=stage.querySelector('video');if(w.poster)v.poster=asset(w.poster);
- v.src=asset('media/'+w.video);v.play().catch(()=>{});
- const row=stage.querySelector('.actions');
- if(w.play)row.append(button('pad',tr('在线试玩','Play online')+icon('out'),w.play,'hot'));
- row.append(button(w.play?w.art:'pad',tx(chapters[i].task),()=>challenge(i),w.play?'ink':'hot'),button('book',tr('创作手记','Notes'),()=>notes(i),'plain'));
-}
-function renderFeature(i){
- const w=works[i];
- $('#storyTitle').textContent=tx(w.note);
- $('#intent').textContent=tx(w.feeling);$('#craft').textContent=tx(w.craft);
- $('#detail img').src=asset(['media/carve.jpg','media/defend.jpg','media/contract.webp','media/td.jpg'][i]);
- $('#detail img').alt=tx(w.title);
- $('#detail figcaption').textContent=tx(w.title)+'  /  '+tx([
-   ['单板滑行','Carving'],['山寨试防','Defense test'],['回溯合同 · 序章插画','Prologue art'],['多人塔防','Co-op defense']
- ][i]);
- $('#detail .actions').replaceChildren(button('book',tr('完整手记','Read the story'),()=>notes(i),'ink'));
- if(w.play)$('#detail .actions').append(button('out',tr('在线试玩','Play online'),w.play,'hot'));
- if(i===1)$('#detail .actions').append(button('play',tr('实机预告 · 60 秒','Trailer · 60s'),()=>video(i),'hot'));
-}
-function notes(i){
- const w=works[i];
- display('notes',tx(w.title)+'   /   '+tr('创作手记','Design notes'),
-  '<article><div class="kicker"><b>NOTE '+number(i)+'</b>'+w.title[1].toUpperCase()+'</div><h2>'+tx(w.note)+'</h2><p>'+tx(w.pitch)+'</p><h3>'+tr('我想让玩家感受到什么','The experience')+'</h3><p>'+tx(w.feeling)+'</p><aside>'+tx(chapters[i].guide)+'</aside><div class="actions"></div><h3>'+tr('设计与制作','How I built it')+'</h3>'+
-  w.parts.map(p=>typeof p==='string'?'<img loading="lazy" src="'+asset(p)+'" alt="'+tx(w.title)+'">':'<p>'+tx(p)+'</p>').join('')+
-  '<div class="actions"></div></article>');
- stage.querySelectorAll('.actions').forEach(row=>actions(row,i,'notes'));
-}
-function journal(pass=false){
- const n=Object.keys(records).length;
- display('journal',pass?tr('我的印章','My stamps'):tr('创作手记','Design notes'),
-  '<article><div class="kicker"><b>'+(pass?'FIELD PASS':'DESIGN LOG')+'</b> TAGORE</div><h2>'+
-  (pass?(n===4?tr('四关走完了！','All four stamped!'):tr('你的试玩记录','Your play log'))+' · '+n+' / 4':tr('从一个问题开始','Start with a question'))+'</h2><div id="rows"></div><p class="footnote"></p></article>');
- works.forEach((w,i)=>{
-  const row=document.createElement('button'),rec=records[w.art];
-  row.className='entry'+(pass&&rec?' earned':'');
-  row.innerHTML=(pass?'<span class="seal">'+icon(w.art)+'</span>':'<img alt="" src="'+asset('media/'+w.art+'.webp')+'">')+
-   '<span><b>'+tx(w.title)+(pass&&rec?' · '+tx(chapters[i].stamp):'')+'</b><span></span></span>'+icon('next');
-  row.querySelector('b+span').textContent=pass?(rec?tx(rec):tr('待挑战 · ','Try it · ')+tx(chapters[i].task)):tx(w.note);
-  row.onclick=()=>pass?challenge(i):notes(i);$('#rows').append(row);
+  $('#shelf').append(card);
+  const tab=document.createElement('button');tab.innerHTML=icon(w.art)+'<span>'+tx(w.title)+'</span>';
+  tab.title=tab.ariaLabel=tx(w.title);tab.onclick=()=>select(i,'lab');$('#switcher').append(tab);
  });
- if(pass&&n===4)$('#rows').after(bonusButton());
- $('.footnote').textContent=pass?(n===4?tr('收齐四枚印章，轮到你设计关卡了。试着只改一个数值，看看有几种打法能过关。','You collected all four. Change one number and see which builds survive.'):tr('每玩一关盖一枚章，摔倒也算。集齐四枚就能解锁隐藏关。点任意一行开始或重玩。','Finish a challenge for a stamp. Wipeouts count. Collect all four to unlock a bonus level.'))+' '+(canSave?tr('记录仅保存在本机浏览器。','Saved in this browser only.'):tr('本次记录将在刷新后清除。','Records last until refresh.')):'';
 }
-function stamp(i,summary){
- const key=works[i].art,fresh=!records[key];records[key]=summary;
- try{localStorage.setItem(saveKey,JSON.stringify(records))}catch{canSave=false}
- progress();if(fresh)tone(523,659,784,1046);else tone(440,659);
- return fresh;
-}
-$('#passport').onclick=()=>journal(true);
-$('#journal').onclick=()=>{menu(false);journal()};
+function turn(d){select((active+d+works.length)%works.length,'shelf')}
+$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);
 active=Math.max(0,works.findIndex(w=>w.art===q.get('game')));
 function lang(v){
  en=v;document.documentElement.lang=en?'en':'zh-CN';document.body.classList.toggle('en',en);
@@ -242,32 +280,39 @@ function lang(v){
  $$('[data-en]').forEach(n=>{if(!n.dataset.zh)n.dataset.zh=n.innerHTML;n.innerHTML=tr(n.dataset.zh,n.dataset.en)});
  $('#locale span').textContent=tr('EN','中文');$('#locale').ariaLabel=tr('Switch to English','切换到中文');
  $('#career').innerHTML=career.map(c=>'<div class="job"><div><b>'+tx(c)+'</b><time>'+c[2]+' – '+c[3]+'</time></div><p>'+tr(c[4],c[5])+'</p></div>').join('');
- audioLabel();shelf();select(active,false);
+ audioLabel();shelf();select(active);
 }
-lang(q.get('lang')==='en');$('#locale').onclick=()=>{lang(!en);setQuery('lang',tr('zh','en'))};
+$('#locale').onclick=()=>{lang(!en);setQuery('lang',tr('zh','en'))};
 function track(){
  $('#top').classList.toggle('filled',scrollY>27||$('#nav').classList.contains('open'));
- const bio=scrollY+innerHeight>=document.documentElement.scrollHeight-4||$('#about').getBoundingClientRect().top<innerHeight*.45;
- $$('#nav a').forEach((a,i)=>a.classList.toggle('on',i===+bio));
+ const links=$$('#nav a');
+ let here=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.35).pop()||links[0];
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)here=links.at(-1);
+ links.forEach(a=>a.classList.toggle('on',here===a));
 }
 function menu(open){$('#nav').classList.toggle('open',open);$('#burger').setAttribute('aria-expanded',open);track()}
 $('#burger').onclick=()=>menu(!$('#nav').classList.contains('open'));
-$$('header a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+$$('header a').forEach(a=>a.addEventListener('click',()=>{menu(false);closeMovie()}));
 addEventListener('click',e=>{if(!e.target.closest('header')&&$('#nav').classList.contains('open'))menu(false)});
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
 addEventListener('keydown',e=>{
- if(viewer.open||e.altKey||e.metaKey||e.ctrlKey)return;
- if(e.key==='Escape')menu(false);
- if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&($('#hero').getBoundingClientRect().bottom>0||e.target.closest('#shelf'))){
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='Escape'){menu(false);closeMovie(true)}
+ if(!cinema.hidden||e.target.closest('input,video,#lab'))return;
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&hero.getBoundingClientRect().bottom>0){
   e.preventDefault();turn(e.key==='ArrowRight'?1:-1);
   if(e.target.closest('#shelf'))$$('.tile')[active].focus({preventScroll:true});
  }
-});track();
+});
 let touch;
-$('#hero').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
-$('#hero').addEventListener('touchend',e=>{
+hero.addEventListener('touchstart',e=>{touch=e.touches.length===1&&cinema.hidden?e.touches[0]:null},{passive:true});
+hero.addEventListener('touchend',e=>{
  if(!touch)return;
  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*2)turn(dx<0?1:-1);
  touch=null;
 },{passive:true});
+addEventListener('DOMContentLoaded',()=>{
+ lang(q.get('lang')==='en');track();
+ if(['#lab','#detail','#about'].includes(location.hash))$(location.hash).scrollIntoView({behavior:'instant'});
+});
