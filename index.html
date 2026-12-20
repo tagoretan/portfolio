@@ -5,41 +5,61 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#080e17">
-<meta name="description" content="谭宁远的游戏设计与 AI 创作工具作品集。看实机演示，选一个滑雪动作，读一段设计手记。">
+<meta name="theme-color" content="#0a223d">
 <meta name="robots" content="noindex, noarchive">
 <link rel="canonical" href="https://tagoretan.github.io/portfolio/">
 <meta property="og:url" content="https://tagoretan.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="谭宁远 · Tagore | 游戏与创作工具">
-<meta property="og:description" content="四款游戏，三种滑雪结局。通过实机演示、互动回放和设计手记，了解我如何用 AI 做游戏。">
+<meta property="og:title" content="谭宁远 · TAGORE | 游戏策划作品集">
+<meta name="description" content="滑雪救场、山寨试防、世界杯黑箱与塔防构筑。挑战四个玩法，翻开谭宁远的创作手记，在线试玩《终场哨协议》。">
+<meta property="og:description" content="四款游戏，四次选择。亲手试一条规则，再看看它是怎么设计出来的。">
 <meta property="og:image" content="https://tagoretan.github.io/portfolio/media/snow.webp">
 <meta property="og:image:alt" content="《滑雪全靠脸》游戏封面">
 <meta name="twitter:card" content="summary_large_image">
-<title>谭宁远 · Tagore — 游戏与创作工具</title>
-<link rel="icon" href="mark.svg">
+<title>谭宁远 · TAGORE | 游戏策划作品集</title>
+<link rel="icon" href="mark.svg?v=2">
 <link rel="preload" as="image" href="media/snow.webp">
 <link rel="preload" as="font" type="font/woff2" href="media/head.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
-<script src="lab.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="site.js?v=2" defer></script>
+<script src="lab.js?v=2" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
- <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8.5 12h7m-7 4h5"/></symbol>
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-1 1-.4l13 7.7q1 .7 0 1.4L7 20.4q-1 .6-1-.4Z" fill="currentColor" stroke="none"/></symbol>
- <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.6 12h18.8"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
- <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
- <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3Z" fill="currentColor"/></symbol>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M8.5 12h7m-7 4h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-1 1-.4l13 7.7q1 .7 0 1.4L7 20.4q-1 .6-1-.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.6 12h18.8"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M8.2 5h7.6c3.8 0 4.5 2.9 5.4 6.3l1 5.4c.3 3.1-2.5 4.1-4.4 2.1l-2.7-3.2H9l-2.8 3.2c-2 2-4.8 1-4.4-2.1l1-5.4C3.7 7.9 4.4 5 8.2 5ZM6 10.4h4m-2-2v4m7-1h.1m2.2-2.5h.1"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m4-12 6 6m0-6-6 6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22 7 3m-.2 2C13 0 14 9 22 4l-1.5 10c-6 5-10-4-15.5 0" fill="currentColor"/></symbol>
+<symbol id="i-stamp" viewBox="0 0 24 24"><path d="M4 21h16M9 12c1-4-1.5-4.5-1.5-7a4.5 4 0 0 1 9 0c0 2.5-2.5 3-1.5 7h3q3 0 3 5v.5H3V17q0-5 3-5Z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M1 20 10 4l5 9 3-5 5 12Zm5-9 4 2 3-2M17 3h4m-2-2v4"/></symbol>
+<symbol id="i-fort" viewBox="0 0 24 24"><path d="M2 19h20M3 16h18M5 16V9m14 0v7M2 9h20q-7-1-10-6-3 5-10 6ZM10 16v-4h4v4m-2-13V1"/></symbol>
+<symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 5 4-2 5H9l-2-5Zm0 0V2m5 9 5-2M7 11 2 9m7 7-3 4m9-4 3 4"/></symbol>
+<symbol id="i-tower" viewBox="0 0 24 24"><path d="M5 21h14l-2-10 3-2V3h-4v3h-2V3h-4v3H8V3H4v6l3 2Zm7-7v3M7 11h10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 <header id="top">
  <div class="wrap bar">
-  <a class="logo" href="#games"><img src="mark.svg" alt=""><b>TAGORE</b><span data-en="Ningyuan Tan">谭宁远</span></a>
-  <nav id="nav"><a href="#games" class="on" data-en="Games">游戏作品</a><a href="#lab" data-en="Replay Lab">互动回放</a><a href="#about" data-en="About">关于我</a></nav>
+  <a class="logo" href="#games"><img src="mark.svg?v=2" alt=""><b>TAGORE</b><span data-en="Ningyuan Tan">谭宁远<em> · 游戏策划</em></span></a>
+  <nav id="nav">
+   <a href="#games" class="on" data-en="Games">游戏作品</a>
+   <button id="journal" data-en="Design notes">创作手记</button>
+   <a href="#about" data-en="Profile">关于我</a>
+  </nav>
   <div class="tools">
+   <button id="audio" aria-label="开启音效"><svg><use href="#i-mute"/></svg></button>
    <button id="locale" aria-label="Switch to English"><svg><use href="#i-globe"/></svg><span>EN</span></button>
    <a href="Ningyuan-Tan.pdf" class="cv" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span data-en="Résumé">查看简历</span></a>
    <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
@@ -47,63 +67,67 @@
  </div>
 </header>
 <main>
-<section id="games" aria-label="Games">
- <div class="scene" aria-hidden="true"><div id="art"><img src="media/snow.webp" alt="" fetchpriority="high"></div></div>
- <div class="wrap screen">
-  <div id="spot">
-   <div class="copy" aria-live="polite">
-    <div class="eyebrow" id="kicker">FACEPLANT</div>
-    <h1 id="title">滑雪全靠脸</h1>
-    <div class="tags" id="tags"></div>
-    <p id="pitch">雪板负责滑，脸负责刹。你会先冲过终点，还是先集齐十种摔法？</p>
-   </div>
-   <div class="actions" id="go"></div>
-  </div>
-  <div class="selector">
-    <div class="library"><h2 data-en="Selected games">游戏作品</h2><span data-en="SELECTED WORKS">SELECTED GAMES</span><i></i></div>
-    <div id="shelf" role="group" aria-label="Select a game"></div>
-  </div>
- </div>
-</section>
-<section id="lab" class="lower">
- <div class="wrap">
-  <div class="eyebrow">REPLAY LAB &nbsp; / &nbsp; FACEPLANT</div>
-  <div class="labgrid">
-   <article>
-    <h2 data-en="Can you save this turn?">这一弯，怎么救？</h2>
-    <p data-en="Your board is sliding out of the turn. Pick a move to watch its gameplay replay. Then try the other two.">板刃快抓不住雪了。你会继续压弯，还是赶紧换个动作？选一步，看对应的实机回放，再试试另外两种。</p>
-    <div id="decisions" class="labline" role="group" aria-label="选择动作 / Choose a move">
-      <button data-en="Keep leaning" data-cut="slip">继续压弯</button>
-      <button data-en="Release and tuck" data-cut="save">松刃收腿</button>
-      <button data-en="Twist the other way" data-cut="catch">反向拧板</button>
+<section id="games" aria-label="游戏作品 / Games">
+ <div id="hero" data-game="snow">
+  <div id="art"><img src="media/snow.webp" alt="" fetchpriority="high"></div>
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <div class="wrap heroInner">
+   <div id="spot">
+    <div class="copy" aria-live="polite">
+     <div class="kicker"><b id="level">LEVEL 01</b><i></i><span id="kicker">FACEPLANT</span></div>
+     <h1 id="title">滑雪全靠脸</h1>
+     <div id="tags"></div>
+     <p id="pitch">我很爱滑雪，虽然滑得不怎么样。做完前叉韧带手术，这个雪季上不了山，我就给自己做了一条雪道。</p>
     </div>
-    <p id="lesson" aria-live="polite"></p>
-   </article>
-   <div class="machine">
-    <div class="readout"><span data-en="North Ridge · Gameplay replays">北脊雪道 · 实机回放</span><span id="count"></span></div>
-    <div id="board"><video id="clip" playsinline muted controls preload="none" poster="media/turn.jpg" aria-label="滑雪实机回放 / Gameplay replay"></video><span id="signature">TAGORE &nbsp; / &nbsp; 谭宁远</span></div>
-    <div class="machinefoot"><span id="outcome" aria-live="polite"></span><button id="edit"><svg><use href="#i-play"/></svg><span data-en="Play clip">看回放</span></button></div>
+    <div class="actions" id="go"></div>
+   </div>
+   <button id="pin" aria-haspopup="dialog"><span></span><svg class="trail" viewBox="0 0 116 59"><path d="M2 50Q20 20 50 34C88 58 80 7 60 22S69 69 112 6"/><path d="m99 9 14-5-1 14"/></svg><i><svg><use href="#i-plus"/></svg></i></button>
+   <div class="pager">
+    <button id="prev" aria-label="上一关 / Previous"><svg><use href="#i-prev"/></svg></button>
+    <span><b id="page">01</b> / 04</span>
+    <button id="next" aria-label="下一关 / Next"><svg><use href="#i-next"/></svg></button>
    </div>
   </div>
  </div>
+ <div class="wrap selector">
+  <div class="sectionTitle">
+   <h2><svg><use href="#i-flag"/></svg><span data-en="Level select">选择关卡</span></h2>
+   <small>LEVEL SELECT</small><i></i>
+   <button id="passport"><svg><use href="#i-stamp"/></svg><span data-en="My stamps">我的印章</span><b id="total">0 / 4</b><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div id="shelf" role="group" aria-label="选择作品 / Select a game"></div>
+ </div>
 </section>
-<section class="lower" id="about">
- <div class="wrap">
-  <div class="eyebrow">ABOUT ME</div>
-  <div class="aboutgrid"><article>
-   <h2 data-en="Ningyuan Tan">谭宁远</h2>
-   <h3 data-en="I design games and the tools people use to make them.">我设计游戏，也设计让人创造游戏的工具。</h3>
-   <p data-en="Based in Shanghai, I’ve spent over five years in game design and creator tools. I’ve worked on editors for professional designers and new creators, and used Y3 to ship my own multiplayer tower defense game into beta.">我在上海，有五年多游戏策划与创作工具经验。做过专业策划使用的卡牌编辑器，也为普通玩家做过关卡编辑工具。后来我自己用 Y3 做了一款多人塔防，走完了从制作到上架测试的过程。</p>
-   <p data-en="I also work on gameplay design and AI-assisted development for a team project.">另参与团队互动游戏项目，负责玩法设计与 AI 辅助开发。</p><p data-en="I studied mechanical engineering at UC Santa Barbara. These days I prototype games with Cursor and Codex, then use playtests to decide what to change.">我在加州大学圣塔芭芭拉分校读机械工程。现在常用 Cursor 和 Codex 把玩法做成可玩的原型，再从试玩里找下一次修改的方向。</p>
-   <a href="Ningyuan-Tan.pdf" class="btn dark" download><svg><use href="#i-doc"/></svg><span data-en="Download résumé · Chinese PDF">下载简历 · PDF</span></a>
-  </article><div id="career"></div></div>
+<section id="detail" class="wrap">
+ <div class="sectionTitle"><h2><svg><use href="#i-book"/></svg><span data-en="Design notes">创作手记</span></h2><small>DESIGN NOTES</small><i></i></div>
+ <div class="feature">
+  <article><h3 id="storyTitle"></h3>
+   <h4 data-en="The feeling">想传达的体验</h4><p id="intent"></p>
+   <h4 data-en="How I built it">设计与制作</h4><p id="craft"></p>
+   <div class="actions"></div>
+  </article>
+  <figure><img loading="lazy" alt=""><figcaption></figcaption></figure>
+ </div>
+</section>
+<section id="about" class="wrap">
+ <div class="sectionTitle"><h2><svg><use href="#i-book"/></svg><span data-en="Designer profile">策划档案</span></h2><small>DESIGNER PROFILE</small><i></i></div>
+ <div class="bio">
+  <article>
+   <h3 data-en="Ningyuan Tan">谭宁远</h3>
+   <strong data-en="Shanghai · Game design & creator tools · 5+ years">上海 · 游戏策划与创作工具 · 5 年以上</strong>
+   <p data-en="A fall in my snowboarding game earns a stamp. A bridge in my tactics game helps both sides. I like giving players a reason to try the same situation twice.">我给滑雪游戏里的每种摔法做了印章，给战棋里的敌军也开通了玩家修的桥。我喜欢设计让人想多试一次的规则。</p>
+   <p data-en="I work on card and level editors, and use Cursor and Codex to prototype my own games. I also design gameplay and develop with AI on a team project.">工作中，我为策划和玩家做卡牌、地图和剧情编辑器。做自己的游戏时，我用 Cursor 和 Codex 验证玩法，也参与团队互动游戏的玩法设计与 AI 辅助开发。</p>
+   <p data-en="B.S. in Mechanical Engineering, UC Santa Barbara · English and Mandarin">加州大学圣塔芭芭拉分校 · 机械工程学士<br>英语可作为工作语言，有中美团队协作经验。</p>
+   <a href="Ningyuan-Tan.pdf" class="btn ink" download><svg><use href="#i-doc"/></svg><span data-en="Download résumé · Chinese PDF">下载简历 · PDF</span></a>
+  </article>
+  <div id="career"></div>
  </div>
 </section>
 </main>
-<footer class="wrap"><a class="logo" href="#games"><img src="mark.svg" alt=""><b>TAGORE</b></a><span data-en="Some covers are AI illustrations. All clips show actual gameplay.">部分封面由 AI 绘制，视频均为实机录制。</span><a href="#games" data-en="Back to top">回到顶部</a></footer>
+<footer><div class="wrap"><a class="logo" href="#games"><img src="mark.svg?v=2" alt=""><b>TAGORE</b></a><span data-en="Some covers use AI art. Video is from gameplay. Challenges are short adaptations.">部分封面由 AI 绘制，视频为实机录制。站内挑战是为作品集制作的玩法缩影。</span><a href="#games" data-en="Back to top ↑">回到顶部 ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="modalTitle">
- <div class="viewerbar"><strong id="modalTitle"></strong><div><button id="close" aria-label="关闭 / Close"><svg><use href="#i-x"/></svg></button></div></div>
+ <div class="viewerbar"><strong id="modalTitle"></strong><button id="close" aria-label="关闭 / Close"><svg><use href="#i-x"/></svg></button></div>
  <div id="stage"></div>
 </dialog>
-<noscript>请在浏览器中启用 JavaScript 浏览互动作品。</noscript>
+<noscript>请在浏览器中启用 JavaScript 浏览互动作品。<a href="https://tagoretan.github.io/worldcup-website/">直接试玩《终场哨协议》</a></noscript>
 </body></html>
