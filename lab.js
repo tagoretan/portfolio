@@ -1,7 +1,7 @@
 const moves=[
-  {cut:'catch',action:['反向拧板','Twist back'],result:['反向拧板 · 卡刃翻车','Twisted back · Edge caught'],tip:['板还在横滑，另一侧板刃先咬住了雪。板停了，人还在往前。下一趟，晚一点换刃。','The other edge bit into the snow before the board finished sliding. Your board stopped but you didn’t. Wait a beat next time.']},
-  {cut:'save',action:['松刃收腿','Ease off'],result:['松刃收腿 · 极限救回','Released · Turn saved'],tip:['在失控前短暂松刃，重心回到了板上。我把这个瞬间单独做成反馈，让玩家知道这一弯是自己救回来的。','Easing off let you get back over the board. A recovery cue singles out the instant you saved the turn.']},
-  {cut:'slip',action:['继续压弯','Keep leaning'],result:['继续压弯 · 脱刃侧摔','Kept leaning · Slipped'],tip:['这一弯压得太久，雪板越滑越远。下次早点卸力。原版里第一次这样摔，还能给摔法图鉴添一枚章。','You held the turn too long. Release sooner next time. In the full game a new kind of wipeout also adds a stamp.']}
+  {cut:'catch',action:['反向拧板','Twist back'],result:['卡刃了','Caught an edge'],tip:['雪板还在横着滑，另一侧的板刃已经咬进雪里。板停了，人可没停。','The other edge dug in while the board was still sliding sideways. The board stopped. You didn’t.']},
+  {cut:'save',action:['松刃收腿','Ease off'],result:['这一弯转过来了','Back on the board'],tip:['松一点刃，把腿收回来，重心就回到了板上。接下来又能顺着坡滑了。','Ease off the edge and draw your knees up. Your weight comes back over the board and you’re ready for the next turn.']},
+  {cut:'slip',action:['继续压弯','Keep leaning'],result:['脱刃侧摔','Slipped out'],tip:['脚底下的板滑出去了，人直接坐到了雪上。头一回这么摔，游戏还会送你一枚「脱刃侧摔」的章。','The board slides out from under you. You land on your backside and earn a stamp the first time it happens.']}
  ];
 function volley(hp,targets,damage){
  const hits=[];
@@ -13,10 +13,10 @@ function stats(build){
  return [4+bonus(0),1+bonus(1),1+bonus(2)];
 }
 const cases=[
- [['这一弯，还能救回来吗？','Can you save this turn?'],['雪板正在侧滑。换个动作，观察重心和板刃，再对照实机回放。','The board is sliding sideways. Change your stance, then compare the gameplay replay.']],
- [['这座桥，究竟帮了谁？','Who gets the shortcut?'],['粮车必须在第 5 日前进寨。试试搭一座桥，同时留意敌军的位置。','Get supplies in before day five. Try a bridge and keep one eye on the enemy.']],
- [['淘汰赛前，还加练吗？','One more hard session?'],['葡萄牙主力刚踢满全场。改变热身强度，再翻一张牌，看看伤病会怎样影响你的选择。','Your starter just played 90 minutes for Portugal. Set the training load and pick a card.']],
- [['改一点血量，少几种解法？','How many builds survive?'],['弩塔每轮优先打前排。四个小兵各有 2 点生命，后面跟着一名重甲。拖动滑块，比较两次升级的六种组合。','Four scouts have 2 HP each. The tower hits the front first. Tune the armor behind them and compare all six upgrade pairs.']]
+ [['同一个弯，换个动作试试','Three ways through a turn'],['雪板正在往外滑。选个动作，转动模型看看人和板的位置，再看这趟滑成了什么样。','The board is starting to slip. Pick a move, rotate the rider to see where their weight is, then watch the run.']],
+ [['给山寨运一趟粮','Getting supplies home'],['寨里的粮食只够吃四天。沿上游绕过去要走六天。搭座木桥，再看看粮车和敌军各要走多久。','You have four days of food. The upstream route takes six. Build a bridge and compare the travel times for the cart and the enemy.']],
+ [['淘汰赛前还要加练吗？','One more hard session?'],['葡萄牙的主力刚踢满全场。选个热身强度，再挑一张牌，试试能不能在补时阶段进球。','Your starter just played 90 minutes for Portugal. Choose a training load, pick a card and try to score in stoppage time.']],
+ [['给重甲加一点血','One more hit point'],['四个小兵在前，每人 2 点血，重甲跟在最后。弩塔从前往后打。拖动滑块给重甲调血量，看六种升级搭配里还有几种能守住。','Four scouts have 2 HP each. The tower hits the front first. Change the HP of the armored unit behind them and compare all six upgrade pairs.']]
 ];
 let cleanup=()=>{};
 function experiment(i){
@@ -90,8 +90,8 @@ function exhibit(i){
    if(unsupported)map();
    $('#eta').innerHTML=`<span>${tr('粮车','Cart')}<b>${tr('第 '+(value?2:6)+' 日','Day '+(value?2:6))}</b></span><span>${tr('敌军','Army')}<b>${tr('第 '+(value?3:7)+' 日','Day '+(value?3:7))}</b></span>`;
    entrance($('#eta'),0,8);
-   report(value?tr('粮车赶上了，敌军也提前了四天','Supplies on time. The army gains four days too.'):tr('绕上游，粮车晚到','The detour delays supplies'),
-    value?tr('只剩一天布防。两边共用同一张路网，我想让玩家在修桥的同时，就开始想桥头该留多少兵。','One day to defend. Both sides share the road network, so building a bridge means planning its defense.'):tr('上游只有一处通路，守起来容易，但第 6 日才到的粮草救不了急。','One crossing upstream is easy to guard, but supplies will arrive on day six.'))
+   report(value?tr('粮车先到，隔天敌军就到了','Supplies arrive a day before the army'):tr('粮车第六天才到','The cart arrives on day six'),
+    value?tr('木桥让粮车少走了四天，敌军也跟着抄了近路。粮食一入库，就得派人去守桥头了。','The bridge saves the cart four days. The enemy takes the shortcut too. As soon as the grain is in, you’ll need guards at the bridge.'):tr('粮车还在路上，寨里已经断粮了。试试在两岸之间架座木桥。','The food runs out while the cart is still on the road. Try building a bridge between the two banks.'))
   }
  }
  if(!i)replay.onclick=()=>syncVideo(clip.hidden);
@@ -140,7 +140,7 @@ function draft(){
   else{
    const outcome=choice===1?tr('点球决胜','Penalties'):won?tr('补时绝杀','Late winner'):tr('被扑出，进入加时','Saved · Extra time');
    report(tx(deck[choice][0])+' · '+outcome,(choice===1?tr('你放弃了最后一攻。','You gave up the last shot. '):tr('射门 ','Shot ')+Number(!hurt)+' + '+power+' = '+total+tr('，绝杀需要 3 点。',' (3 to score). '))+
-    tr('我希望球迷在选牌时，先看一眼谁还能上场。切换主力状态，看看这张牌还值不值得拿。','I want fans to check the lineup before the rarity. Switch fitness and see what changes.'));
+    tr('点一下主力状态，看看换人以后这张牌还有没有用。','Toggle the starter’s fitness to see what the same card does after a substitution.'));
   }
  }
  function deal(j){
@@ -184,10 +184,10 @@ function balance(){
    el.querySelector('b').textContent=left?tr('剩余 ','Left ')+left:tr('守住','Clear');
   }
   $('.metrics b').textContent=count+' / 6';
-  const insight=count===0?tr('连最强的组合也漏怪了。如果这是教学关，我会把重甲调回 7 以下，给第一次选牌留点余地。','Nothing clears the wave. For a tutorial I’d go below 7 so players can make mistakes.'):
-   count===1?tr('只剩「目标 + 伤害」能过关。解谜关可以这样考玩家，新手却可能觉得选牌没得选。','Only targets plus damage works. A good puzzle, perhaps, but a tough first lesson.'):
-   count===2?tr('把重甲调回 4，看哪两种组合又能过关。我用这个临界点判断，教学关能给新手留多少试错余地。','Try 4 HP. Two more pairs become viable. That threshold tells me how forgiving the tutorial is.'):
-   tr('试试把重甲调到 5。只多一点生命，就能逼着玩家重新考虑要不要多打一轮。','Try 5 HP. One extra hit point makes another volley worth considering.');
+  const insight=count===0?tr('六种搭配都漏怪了。把血量调到 9 试试，看看哪一组能刚好打掉最后一点血。','All six builds leak enemies. Try 9 HP and see which pair lands the last hit.'):
+   count===1?tr('只剩「目标 + 伤害」能过关了。第一手要是选了加轮次，第二手怎么选都救不回来。','Only targets plus damage works. If you took extra rounds first, no second pick can save you.'):
+   count===2?tr('把血量调回 4，原来差一点打不死重甲的两组，现在也能过关了。','Drop the armor to 4 HP. The two builds that fell just short can now finish the job.'):
+   tr('试试调到 5 点血。还是这批小兵，还是这座弩塔，能过关的搭配就只剩一半了。','Try 5 HP. Same scouts, same tower, half as many winning builds.');
   report(tr(count+' 种组合能守住',count+' winning '+(count===1?'pair':'pairs')),insight);
  }
  slider.oninput=update;update();
