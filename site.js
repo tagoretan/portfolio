@@ -11,7 +11,8 @@ const works=[
   note:['我为什么做了两套操作','Why I made two sets of controls'],
   story:[
    ['我滑雪最开心的时候，就是一个弯接一个弯，越滑越顺。简化版里，左右两个键就能滑出一串 S 弯。我想让从没踩过雪板的人也能体会到这种快乐。','My favorite part of snowboarding is finding a rhythm, when one turn leads right into the next. In simple mode, two keys let you link turns. I wanted people who’ve never ridden a board to get a taste of that feeling.'],
-   ['写实版是我给自己解馋的。在雪道上，我得全神贯注。脚下这个弯还没转完，眼睛已经在看下一个弯该往哪儿走了。重心一挪，板就跟着走，像是身体的一部分。我想坐在电脑前也能有这种感觉。','Realistic mode was for me. On a slope I’m completely focused on the stretch ahead. I’m already looking into the next turn before I finish this one. I shift my weight and the board follows, like part of my body. I wanted to feel that again, even at my desk.'],
+   ['写实版是我给自己解馋的。滑雪时我得全神贯注，脚下这个弯还没转完，眼睛已经在看下一个弯了。重心一挪，板就跟着走，像是身体的一部分。我做这个游戏，也想试试能不能把这种感觉带到电脑前。','Realistic mode was for me. Riding takes all my attention. Before I finish one turn, I’m already looking into the next. I shift my weight and the board follows, like part of my body. One reason I made this game was to see if I could feel that again at my desk.'],
+   ['板刃有没有咬住雪，在雪道上靠脚底就知道。在游戏里，就得看雪痕、听声音了。走刃时，身后只留下一道细细的弧线。一旦开始侧滑，板尾就会扬起一片雪雾，刮雪声也更响了。','On a slope I can feel the edge grip through my boots. In the game I used the trail and the sound of the board to give you that same cue. A clean carve leaves a thin arc. As the board slips sideways, snow fans out behind the tail and the scrape gets louder.'],
    ['至于摔跤，我故意做得很滑稽。眼看就要到终点了，结果一头扎进雪里，换谁都得郁闷。要是看回放能把自己逗笑，顺便还解锁了一种新摔法，这一跤就没白摔。','I deliberately made the falls ridiculous. Face-planting in sight of the finish is frustrating. But if the replay makes you laugh and you’ve added a new fall to your collection, at least you got something out of it.']
   ],
   still:'media/carve.jpg',caption:['北脊野雪道','North Ridge'],
